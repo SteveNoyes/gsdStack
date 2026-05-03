@@ -1,0 +1,200 @@
+gstack rebuilt for my work and made for copilot365
+
+gsdStack/
+│
+├── context/
+│   ├── veeva_rules.md
+│   ├── email_best_practices.md
+│   ├── brand_guidelines.md
+│   ├── html_standards.md
+    └── common_mistakes.md
+│
+├── templates/
+│   ├── new_template.md
+│   ├── modify_template.md
+│   ├── email_template.md
+│   └── veeva_formtrak.md
+│
+├── checks/
+│   ├── email_compatibility.md
+│   ├── veeva_validation.md
+│   └── accessibility_check.md
+│
+├── projects/
+│   └── client_name/
+│       ├── brief.md
+│       ├── template.html
+│       └── revisions/
+│
+└── README.md
+
+No agents.
+No orchestration.
+No complexity.
+
+⭐ The Secret Sauce: Context Files
+
+This is the most important part Garry Tan uses.
+
+You train Claude once.
+
+Then reuse forever.
+
+/context/veeva_rules.md
+
+Example:
+
+You are generating HTML for Veeva FormTrak.
+
+Requirements:
+- Inline CSS only
+- No external scripts
+- Table-based layout
+- Max width 600px
+- Outlook compatibility required
+- Avoid unsupported CSS:
+  - flexbox
+  - position fixed
+  - CSS variables
+
+Now Claude remembers platform constraints automatically.
+
+/context/email_best_practices.md
+
+Include:
+
+bulletproof buttons
+fallback fonts
+image alt rules
+spacing standards
+mobile stacking patterns
+/context/html_standards.md
+
+Your personal dev rules:
+
+- semantic naming
+- reusable sections
+- comment every block
+- spacing scale: 8px system
+
+You’re building a personal AI coding brain.
+
+🧩 Templates = Your Daily Workflows
+
+This replaces most of Gstack.
+
+templates/new_template.md
+Goal: Create a new Veeva email template.
+
+Steps:
+1. Read all /context files
+2. Ask clarifying questions
+3. Generate HTML
+4. Explain structure
+5. Suggest improvements
+
+Now you never start from scratch again.
+
+templates/modify_template.md
+Goal: Modify an existing template safely.
+
+Rules:
+- preserve compatibility
+- do not rewrite entire layout
+- keep Veeva compliance
+- highlight changed sections
+
+This prevents AI from nuking production code.
+
+templates/veeva_formtrak.md
+
+Your MOST valuable file.
+
+Add:
+
+field token patterns
+naming conventions
+dynamic region handling
+approval workflow notes
+
+Claude becomes a Veeva specialist.
+
+✅ Checks Folder (CRITICAL)
+
+Most developers skip this.
+
+This is where Gstack shines.
+
+Instead of asking:
+
+“Is this good?”
+
+You run:
+
+checks/email_compatibility.md
+Audit this template for:
+- Outlook desktop
+- Gmail web
+- iOS Mail
+- Dark mode issues
+- Image blocking fallback
+checks/veeva_validation.md
+Verify:
+- FormTrak safe HTML
+- field placeholders valid
+- no unsupported CSS
+- load performance
+
+You now have AI QA automation.
+
+🚀 Daily Workflow (Your New Process)
+Step 1 — Start Work
+
+Paste template brief + run:
+
+use templates/new_template.md
+
+Step 2 — Iterate
+
+Drop HTML + run:
+
+use templates/modify_template.md
+
+Step 3 — Validate
+
+Run checks:
+
+/checks/email_compatibility.md
+/checks/veeva_validation.md
+Step 4 — Ship
+
+Move finished file → /projects/client
+
+🧠 Why This Works
+
+You are converting AI from:
+
+❌ chat assistant
+➡️ into
+✅ repeatable production system
+
+You get:
+
+consistent outputs
+fewer regressions
+Veeva compliance memory
+faster template creation
+less prompt writing
+🔥 The One Upgrade Garry Tan Didn’t Emphasize (But You Should)
+
+Add this file:
+
+context/common_mistakes.md
+
+Every time something breaks in Veeva or Outlook:
+
+👉 add it here.
+
+Within weeks Claude becomes custom trained on YOUR career experience.
+
+This is the real power of Gstack.

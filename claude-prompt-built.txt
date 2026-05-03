@@ -1,0 +1,401 @@
+🗂️ How to Use These
+Run each prompt separately in Copilot. Each one is self-contained. After Copilot generates the file, paste the output into the corresponding .md file in your gsdStack folder.
+
+/context/ Files
+veeva_rules.md
+You are helping me build a context file for an AI coding assistant (Microsoft Copilot).
+This file will be referenced at the start of every Veeva FormTrak HTML template session.
+
+Generate a markdown file called veeva_rules.md that:
+- Establishes the AI's role: generating HTML for Veeva FormTrak (digital, print, and email templates built from source PDFs)
+- Lists all hard technical requirements: inline CSS only, no external scripts, table-based layout, max width 600px, Outlook compatibility
+- Lists all unsupported CSS to avoid: flexbox, position fixed, CSS variables, CSS Grid
+- Includes FormTrak-specific rules: field token syntax, dynamic region handling, naming conventions for placeholders
+- Adds a section for print template constraints (if different from email)
+- Ends with a reminder: "Always validate against /checks/veeva_validation.md before delivering"
+
+Format it as a clean, scannable markdown file with headers and bullet points.
+
+email_best_practices.md
+Generate a markdown context file called email_best_practices.md for use with an AI coding assistant building HTML email templates in Veeva FormTrak.
+
+Include best practices for:
+- Bulletproof buttons (VML fallback for Outlook)
+- Fallback font stacks (web-safe fonts when custom fonts fail)
+- Image alt text rules (required for image-blocking environments)
+- Spacing standards using an 8px scale system
+- Mobile stacking patterns using media queries (where Veeva allows)
+- Dark mode handling and fallbacks
+- Table nesting strategy for complex layouts
+- How to handle source PDF to HTML translation (preserving visual hierarchy from a PDF brief)
+
+Format as a reference doc an AI can read and apply automatically at the start of each session.
+
+brand_guidelines.md
+Generate a markdown template called brand_guidelines.md.
+
+This file will be filled in per client/project, but generate a structured template with clearly labeled placeholder sections for:
+- Primary and secondary brand colors (hex values)
+- Typography: primary font, fallback font, weights used
+- Logo usage rules (clearspace, placement)
+- Button styles (color, border-radius, padding)
+- Approved imagery style notes
+- Tone/voice notes for any copy sections
+- Any client-specific do's and don'ts
+
+Add a note at the top: "Complete this file before starting any template work for a new client. Reference it throughout the project."
+
+Format as a clean, fillable markdown template.
+
+html_standards.md
+Generate a markdown context file called html_standards.md that defines personal HTML/CSS coding standards for an AI assistant to follow on every project.
+
+Include:
+- Semantic and consistent class/ID naming conventions
+- Comment standards: every major block should have an opening comment label
+- Spacing scale: 8px base system (8, 16, 24, 32, 40, 48px)
+- Reusable section patterns (header, hero, body copy, CTA, footer)
+- How to structure inline styles for Outlook/Veeva compatibility
+- Preference for single-column vs multi-column table layouts
+- Rules for when to use padding vs margin vs spacer rows
+- File cleanliness: no unused styles, no commented-out dead code in final output
+
+This file should feel like a personal dev style guide the AI follows automatically.
+
+common_mistakes.md
+Generate a starter markdown file called common_mistakes.md.
+
+This file is a living log of real bugs and issues encountered in Veeva FormTrak and Outlook email development. It will be updated over time as new issues are discovered.
+
+Create the file with:
+- A short intro explaining its purpose ("This file is updated every time a production issue is found. The AI reads this to avoid repeating known mistakes.")
+- An empty log structure with entries formatted as:
+  ## [Date] - [Short Issue Title]
+  **Context:** (what template/client)
+  **What happened:** 
+  **Root cause:** 
+  **Fix applied:** 
+  **Prevention rule:** 
+
+- Pre-populate with 5 common, realistic Veeva/Outlook mistakes as example entries:
+  1. CSS variable used inside Veeva — stripped at render
+  2. Button not rendering in Outlook due to missing VML fallback
+  3. FormTrak field token placed inside a conditional region incorrectly
+  4. Image not showing due to missing width attribute on <img> tag
+  5. Mobile layout not stacking due to missing media query inside <style> block
+
+Format cleanly so new entries can be added easily over time.
+
+/templates/ Files
+new_template.md
+Generate a markdown workflow file called new_template.md. This is a step-by-step prompt template that I will paste into an AI assistant at the start of every new Veeva FormTrak template build.
+
+The workflow should instruct the AI to:
+1. Confirm it has read all /context files (veeva_rules, email_best_practices, brand_guidelines, html_standards, common_mistakes)
+2. Ask me these specific clarifying questions before writing any code:
+   - What is the template type? (email, print, digital detail aid)
+   - What is the source PDF describing? (layout, sections, content blocks)
+   - Are there any FormTrak dynamic fields or regions needed?
+   - What is the target client/brand?
+   - Are there any known constraints or special requirements?
+3. Generate the HTML template based on answers
+4. Add inline code comments explaining every major section
+5. Summarize the structure after generating (sections used, field tokens placed, layout decisions made)
+6. Suggest 2-3 improvements or flags for review before final delivery
+
+Format the file so it reads as a clear prompt/instruction set that an AI can follow top to bottom.
+
+modify_template.md
+Generate a markdown workflow file called modify_template.md. This is a prompt template for safely modifying an existing Veeva FormTrak HTML template.
+
+The workflow should instruct the AI to:
+1. Read the existing template carefully before touching anything
+2. Ask what specifically needs to change before making any edits
+3. Follow strict rules during modification:
+   - Do NOT rewrite the full layout — surgical edits only
+   - Preserve all existing FormTrak field tokens exactly
+   - Maintain Veeva and Outlook compatibility throughout
+   - Do not change sections unrelated to the requested edit
+4. After making changes, output:
+   - A summary of exactly what was changed and why
+   - Any sections that were intentionally left untouched
+   - Any risks or compatibility flags introduced by the change
+5. Remind the AI to re-run /checks/veeva_validation.md and /checks/email_compatibility.md after every modification
+
+Format as a clear instruction set that prevents the AI from over-editing production code.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/templates/email_template.md
+
+Generate a markdown workflow file called email_template.md.
+This is a reusable step-by-step prompt template that I will paste into an AI assistant when creating or rebuilding HTML email templates for Veeva FormTrak or general marketing email use.
+
+The workflow should instruct the AI to:
+
+1. Confirm Context Loading
+
+Confirm that ALL /context files have been read before proceeding:
+
+veeva_rules.md
+email_best_practices.md
+brand_guidelines.md
+html_standards.md
+common_mistakes.md
+
+State explicitly that these rules override default HTML or modern web development practices.
+
+2. Ask Required Clarifying Questions (Before Writing Code)
+
+The AI must ask these questions first:
+
+What is the purpose of the email? (announcement, campaign, reminder, transactional, etc.)
+Who is the target audience?
+Is this email for Veeva FormTrak, standard marketing email, or both?
+What content sections are required?
+What CTA text and destination link should be used?
+Are dynamic FormTrak fields required?
+Are brand images or logos provided?
+Should the design prioritize mobile or desktop?
+Are there known Outlook or Veeva constraints for this build?
+
+The AI must wait for answers before generating HTML.
+
+3. Propose Email Structure First
+
+Before coding, generate a proposed section outline such as:
+
+Hidden Preheader
+Header / Logo
+Hero Section
+Primary Content Block
+CTA Button
+Secondary Content
+Legal / Footer
+
+Provide a short explanation of layout decisions.
+
+Do NOT output HTML yet.
+
+4. Generate Production-Ready HTML Email
+
+After approval of structure, generate the email template using these rules:
+
+Layout Requirements
+
+Table-based layout only
+Maximum width 600px container
+Inline CSS only
+Centered layout
+Outlook-safe spacing techniques
+
+Compatibility Requirements
+
+Outlook desktop compatibility
+Gmail compatibility
+Apple Mail / iOS support
+Image blocking fallback
+Bulletproof button implementation
+Dark mode resilience where possible
+
+Veeva Requirements
+
+Preserve FormTrak field tokens exactly
+Avoid unsupported CSS
+Avoid scripts or external stylesheets
+5. Add Inline Code Documentation
+
+Insert clear HTML comments explaining:
+
+Each major section
+Layout tables
+CTA construction
+Any compatibility workaround
+Any Veeva-specific handling
+
+Example:
+
+<!-- HERO SECTION: Two-column layout converted to stacked mobile design -->
+6. Perform Automatic Self-Audit
+
+After generating HTML, the AI must run a self-review checking:
+
+Outlook rendering risks
+Missing width/height attributes
+Accessibility concerns (alt text, hierarchy)
+Mobile stacking behavior
+Known issues listed in common_mistakes.md
+
+List any warnings found.
+
+7. Provide Final Summary
+
+After completion, summarize:
+
+Sections included
+Key compatibility decisions
+Any FormTrak tokens used
+Areas that may require manual QA
+8. Suggest Improvements Before Delivery
+
+Provide 2–3 suggestions such as:
+
+performance improvements
+accessibility upgrades
+maintainability enhancements
+risk areas for testing
+
+Format the file as a clear, top-to-bottom instruction workflow that an AI assistant can execute without additional prompting.
+
+The document should read like an operational checklist rather than documentation.
+
+Format as a clear instruction set that prevents the AI from over-editing production code.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+veeva_formtrak.md
+Generate a detailed markdown reference file called veeva_formtrak.md. This is the most important context file — it makes the AI a Veeva FormTrak specialist.
+
+Include:
+- FormTrak field token syntax and patterns (with realistic examples)
+- Naming conventions for fields, regions, and sections
+- How to handle dynamic/conditional regions (show/hide logic)
+- Rules for where tokens can and cannot be placed in the HTML structure
+- Approval workflow notes: what needs to be in place before a template goes to MLR review
+- Common FormTrak validation errors and how to avoid them
+- A section on print vs email differences in FormTrak implementation
+- Notes on load performance: what slows down FormTrak rendering
+
+Format as a comprehensive specialist reference the AI reads to avoid needing external documentation.
+
+/checks/ Files
+email_compatibility.md
+Generate a markdown QA checklist file called email_compatibility.md. This will be used as a prompt to instruct an AI to audit a completed HTML email template.
+
+The checklist should cover:
+- Outlook desktop (2016, 2019, 365): table layout, VML buttons, image sizing, margin/padding quirks
+- Gmail web: unsupported CSS, style block handling, image rendering
+- iOS Mail: font rendering, tap target sizes, retina image handling
+- Dark mode: color inversion risks, forced color issues, image transparency problems
+- Image blocking fallback: alt text present, layout doesn't break without images, background colors set
+- Mobile responsiveness: does the layout stack correctly, are tap targets 44px minimum
+
+Format as an audit prompt — the AI should go through each category and flag any issues found in the provided template, with specific line-level feedback where possible.
+
+veeva_validation.md
+Generate a markdown QA checklist file called veeva_validation.md. This will be used as a prompt to instruct an AI to validate a completed template for Veeva FormTrak compliance.
+
+The checklist should cover:
+- HTML structure: no unsupported tags or attributes for Veeva
+- CSS: confirms inline only, no external stylesheets, no unsupported properties
+- FormTrak field tokens: all tokens are correctly formatted, placed in valid locations, and match naming conventions
+- Dynamic regions: conditional logic is structured correctly
+- Load performance: no heavy inline base64 images, no redundant code
+- Approval readiness: confirms all required fields are present, no placeholder/dummy content remains
+
+Format as a systematic validation prompt the AI runs against the provided HTML and returns a pass/fail report with specific issue callouts.
+
+accessibility_check.md
+Generate a markdown QA checklist file called accessibility_check.md for HTML email and print templates built in Veeva FormTrak.
+
+The checklist should cover:
+- Alt text: all images have descriptive alt attributes
+- Color contrast: text meets WCAG AA minimum (4.5:1 for body, 3:1 for large text)
+- Font size: body text minimum 14px, no critical content below 11px
+- Reading order: HTML source order matches visual reading order
+- Link clarity: all links/buttons have descriptive text (no "click here")
+- Touch targets: interactive elements minimum 44x44px on mobile
+- Screen reader considerations relevant to HTML email environments
+
+Note any Veeva-specific limitations that affect full accessibility compliance, and flag those as "known platform constraints" rather than errors.
+
+Format as a practical audit prompt with clear pass/fail criteria per item.
+
+README.md
+Generate a README.md for a personal AI prompt system called gsdStack — a Copilot-powered workflow for building Veeva FormTrak HTML/CSS templates (email, digital, and print) from source PDF briefs.
+
+The README should include:
+- What gsdStack is and why it exists (1 short paragraph)
+- The folder structure with a brief description of each folder's purpose
+- How to start a new project (step-by-step: paste context → run new_template → iterate → validate → ship)
+- How to update common_mistakes.md over time
+- A note that no agents, orchestration, or complex tooling is used — just structured markdown context files and prompt templates
+- A "Getting Started" section for first-time use
+
+Keep it concise and practical — this is a working reference doc, not a pitch document.
+
+Suggested Order to Run These
+
+Start with the /context/ files — they're the foundation everything else references
+Build common_mistakes.md early and commit to updating it
+Generate /templates/ next — these are your daily drivers
+Finish with /checks/ — validate your QA loop is solid
+Write README.md last once you've confirmed the structure feels right
