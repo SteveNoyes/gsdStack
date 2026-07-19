@@ -10,7 +10,6 @@
 
 1. Open a new Copilot Chat session
 2. Paste the following context files in order and confirm each is read:
-   - `/context/veeva_rules.md`
    - `/context/email_best_practices.md`
    - `/context/brand_guidelines.md` *(with all [FILL IN] values completed)*
    - `/context/html_standards.md`
@@ -18,13 +17,13 @@
 3. Paste this file (`new_template.md`) into the chat and send
 4. Follow Copilot's questions — answer each one before it begins writing code
 5. Do not skip the briefing stage. Code written without answers to the
-   clarifying questions will not meet Veeva compliance requirements
+   clarifying questions will not meet compliance requirements
 
 ---
 
 ## Copilot — Begin Here
 
-You are now starting a new Veeva FormTrak HTML template build.
+You are now starting a new HTML template build.
 Follow every step in this workflow from top to bottom without skipping.
 Do not begin writing any HTML until Step 3 is complete.
 
@@ -36,7 +35,6 @@ Before anything else, confirm that you have read and understood all of the
 following context files in this session. For each file, state the single most
 important rule it contains that will affect this build:
 
-- `veeva_rules.md` — confirm the most critical technical constraint
 - `email_best_practices.md` — confirm the most critical rendering rule
 - `brand_guidelines.md` — confirm the client name and primary brand colour
 - `html_standards.md` — confirm the section comment standard you will follow
@@ -67,9 +65,9 @@ Please answer all of the following:**
 
 **1. Template Type**
 What format is this template?
-- Email (Veeva Approved Email / VAE)
+- Email (Approved Email / VAE)
 - Digital Detail Aid (dDA — tablet or desktop CRM presentation)
-- Print (FormTrak-generated print output)
+- Print (generated print output)
 - Other — please describe
 
 **2. Source PDF Brief**
@@ -82,10 +80,10 @@ Include:
 - What imagery is shown? (hero banner, product shots, logos)
 - Is there a specific page size or fixed dimension requirement?
 
-**3. FormTrak Fields and Dynamic Regions**
-Does this template require any FormTrak dynamic data?
+**3. Fields and Dynamic Regions**
+Does this template require any dynamic data?
 - List all field tokens needed (e.g. physician name, rep details, product name, visit date, signature)
-- Are there any conditional / dynamic regions that show or hide based on FormTrak rules?
+- Are there any conditional / dynamic regions that show or hide based on rules?
 - If yes — which regions, and what condition controls each one?
 
 **4. Client and Brand**
@@ -95,8 +93,8 @@ Does this template require any FormTrak dynamic data?
 - If brand guidelines are not yet loaded, provide: primary colour hex, font, button colour, and logo dimensions
 
 **5. Known Constraints or Special Requirements**
-- Are there any Veeva environment limitations for this client?
-  (e.g. no media query support, specific FormTrak version, restricted HTML features)
+- Are there any environment limitations for this client?
+  (e.g. no media query support, specific version, restricted HTML features)
 - Are there any MLR-approved copy blocks that must not be altered?
   (e.g. ISI text, legal footnotes, black box warnings)
 - Are there any sections from `common_mistakes.md` that are particularly
@@ -128,7 +126,7 @@ building in the wrong direction:
 | Brand / Product        | [Confirmed answer]             |
 | Source PDF Sections    | [List confirmed sections]      |
 | Layout Structure       | [Single column / Two column]   |
-| FormTrak Tokens Needed | [List all tokens]              |
+| Tokens Needed          | [List all tokens]              |
 | Dynamic Regions        | [List regions or "None"]       |
 | Known Constraints      | [List or "None identified"]    |
 | MLR Copy Blocks        | [List or "None"]               |
@@ -167,14 +165,6 @@ Work through this checklist in order as you build. Do not skip items:
 - [ ] CTA section with VML bulletproof button (if required)
 - [ ] ISI section (if required — use approved copy token, do not alter)
 - [ ] Footer (rep tokens, legal tokens, date token)
-
-**FormTrak**
-- [ ] All confirmed field tokens placed in correct locations
-- [ ] All tokens wrapped in `<span>` with review-stage red style:
-      `style="color:#CC0000; font-style:italic;"`
-- [ ] All tokens labelled with an inline comment: `<!-- TOKEN: [TokenName] -->`
-- [ ] All dynamic regions wrapped with start/end comment labels
-- [ ] No required tokens placed inside optional dynamic regions
 
 **Code Standards**
 - [ ] File header comment block completed at top of file
@@ -216,7 +206,7 @@ List every section included, in order, with a one-line description:
 2. [Section name] — [What it contains]
 *(continue for all sections)*
 
-**FormTrak Tokens Placed:**
+**Tokens Placed:**
 
 | Token                  | Location in Template        | Required / Optional |
 |------------------------|-----------------------------|---------------------|
@@ -256,19 +246,19 @@ suggestions and one risk flag. Format as follows:
 
 **💡 Suggestion 1: [Short title]**
 [Describe a specific improvement that would make the template more robust,
-more accessible, or better aligned with Veeva best practices. Be concrete —
+more accessible, or better aligned with best practices. Be concrete —
 name the section, element, or token it applies to.]
 
 **💡 Suggestion 2: [Short title]**
 [Describe a second specific improvement. This should be different in nature
 from Suggestion 1 — if Suggestion 1 is about rendering, Suggestion 2 should
-be about content, accessibility, or FormTrak configuration.]
+be about content, accessibility, or configuration.]
 
 **⚠️ Risk Flag: [Short title]**
 [Identify one specific risk in this template that should be confirmed before
 MLR submission or client delivery. This could be: a token placement that depends
-on FormTrak configuration, a section that relies on an image not yet supplied,
-a colour contrast issue, a copy block that needs MLR sign-off, or a Veeva
+on configuration, a section that relies on an image not yet supplied,
+a colour contrast issue, a copy block that needs MLR sign-off, or a
 environment assumption that hasn't been verified. Be specific about what needs
 to be confirmed and by whom.]
 
@@ -285,14 +275,14 @@ After Step 6, close the build session with this exact message:
 > Before delivering to the client or submitting for MLR, run the following checks
 > in a new Copilot session:
 >
-> - Paste `/checks/veeva_validation.md` followed by the template HTML
+> - Paste `/checks/validation.md` followed by the template HTML
 > - Paste `/checks/email_compatibility.md` followed by the template HTML
 > - Paste `/checks/accessibility_check.md` followed by the template HTML
 >
 > Once all three checks pass (or exceptions are documented), move the final file to:
 > `/projects/[client-name]/template.html`
 >
-> If any new bugs or Veeva quirks were discovered during this build, add them
+> If any new bugs or quirks were discovered during this build, add them
 > to `/context/common_mistakes.md` before closing this session.
 
 ---
@@ -302,7 +292,7 @@ After Step 6, close the build session with this exact message:
 For reference, here is the correct order for a full new template build session:
 
 ```
-1. Paste /context/veeva_rules.md
+1. Paste /context/rules.md
 2. Paste /context/email_best_practices.md
 3. Paste /context/brand_guidelines.md  ← must be filled in before pasting
 4. Paste /context/html_standards.md

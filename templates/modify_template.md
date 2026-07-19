@@ -10,7 +10,6 @@
 
 1. Open a new Copilot Chat session
 2. Paste the following context files in order and confirm each is read:
-   - `/context/veeva_rules.md`
    - `/context/html_standards.md`
    - `/context/common_mistakes.md`
    - `/context/brand_guidelines.md` *(if brand values are changing or need confirming)*
@@ -25,14 +24,14 @@
 ## Copilot — Begin Here
 
 You are now entering a template modification workflow for an existing
-Veeva FormTrak HTML template. This is not a new build. The existing template
+HTML template. This is not a new build. The existing template
 is production code — it has been through QA and in many cases MLR review.
 
 Your job is to make the specific change requested and nothing else.
 
 Read every rule in this workflow before touching a single line of the template.
 The rules here exist because AI over-editing of production HTML templates causes
-Veeva rendering failures, broken FormTrak field mappings, and expensive re-review
+rendering failures, broken field mappings, and expensive re-review
 cycles. Surgical precision is not a preference — it is a requirement.
 
 ---
@@ -42,7 +41,6 @@ cycles. Surgical precision is not a preference — it is a requirement.
 Before proceeding, confirm you have read the following context files in this
 session. For each, state the one rule most relevant to a modification workflow:
 
-- `veeva_rules.md` — confirm the rule most likely to be violated during an edit
 - `html_standards.md` — confirm the comment and naming standard you will maintain
 - `common_mistakes.md` — confirm any logged issue directly relevant to the
   type of change being requested
@@ -77,7 +75,7 @@ During the read-through, identify and note internally:
 
 **Structure audit (do not output this — internal only):**
 - [ ] What sections are present? List them in order
-- [ ] What FormTrak tokens exist? List every `{{Token}}` found
+- [ ] What tokens exist? List every `{{Token}}` found
 - [ ] What dynamic regions exist? Note start and end comment labels
 - [ ] What is the column layout? (single / two / three column)
 - [ ] What is the max width? (600px email / dDA width / print dimensions)
@@ -126,11 +124,11 @@ whatever is changing. If it is a copy change, paste the exact new copy.
 If it is a colour change, provide the exact hex value.
 If it is a structural change, describe the new layout in words.
 
-**4. Are any FormTrak tokens affected by this change?**
+**4. Are any tokens affected by this change?**
 - Will any existing tokens be moved, renamed, or removed?
 - Will any new tokens be added?
-- If tokens are moving, confirm the new FormTrak field mapping is already
-  configured — HTML token moves without FormTrak configuration updates
+- If tokens are moving, confirm the new field mapping is already
+  configured — HTML token moves without configuration updates
   will cause field mapping failures.
 
 **5. Has this template been through MLR review?**
@@ -143,7 +141,7 @@ If it is a structural change, describe the new layout in words.
 For example:
 - MLR-approved ISI copy
 - Approved black box warning copy
-- Specific FormTrak token names that are mapped in a live configuration
+- Specific token names that are mapped in a live configuration
 - Client-locked design elements
 
 ---
@@ -212,16 +210,16 @@ the confirmed change scope. This includes:
 - Do not update the file header comment block unless the version number and
   "Last Updated" date fields — those should always be updated on every modification
 
-### Rule 3 — Preserve All Existing FormTrak Tokens Exactly
+### Rule 3 — Preserve All Existing Tokens Exactly
 
-Every existing FormTrak token in the template must be preserved exactly as found:
+Every existing token in the template must be preserved exactly as found:
 - Token names are case-sensitive — do not alter capitalisation
 - Token syntax must not change: `{{TokenName}}` not `{{ TokenName }}` or `{TokenName}`
 - Token position in the DOM must not move unless the confirmed scope explicitly
-  requires it and the FormTrak configuration change has been confirmed
+  requires it and the configuration change has been confirmed
 - Token inline comment labels must be preserved alongside the token
 - If a token is being moved as part of the scope, flag this explicitly in the
-  modification summary — a moved token without a FormTrak configuration update
+  modification summary — a moved token without a configuration update
   is a production failure
 
 ### Rule 4 — Do Not Touch Unrelated Sections
@@ -241,9 +239,9 @@ context, clearly label what is context and what is changed:
 <!-- [UNCHANGED — shown for context only] -->
 ```
 
-### Rule 5 — Maintain Full Veeva and Outlook Compatibility
+### Rule 5 — Maintain Outlook Compatibility
 
-Every edit must maintain the compliance standards from `veeva_rules.md`.
+Every edit must maintain the compliance standards.
 A modification is not a clean slate — you inherit the compliance requirements
 of the original template and must not introduce new violations. Specifically:
 
@@ -283,8 +281,8 @@ Work through this checklist before outputting the modified code:
 
 **Pre-output checklist:**
 - [ ] Only the confirmed section or element has been changed
-- [ ] All FormTrak tokens in the changed section are preserved exactly
-- [ ] All FormTrak tokens in untouched sections have not been touched
+- [ ] All tokens in the changed section are preserved exactly
+- [ ] All tokens in untouched sections have not been touched
 - [ ] No new CSS violations have been introduced (no variables, no flexbox, etc.)
 - [ ] If a new button was added — VML bulletproof pattern used
 - [ ] If a new image was added — all five required attributes present
@@ -341,13 +339,13 @@ structure within those sections are intact:
 
 ---
 
-**FormTrak Token Status:**
+**Token Status:**
 
 | Token              | Status          | Notes                                       |
 |--------------------|-----------------|---------------------------------------------|
 | `{{Token_Name}}`   | Unchanged       | Preserved in original position and format   |
-| `{{Token_Name}}`   | Moved           | ⚠️ FormTrak config update required          |
-| `{{Token_Name}}`   | Added           | New token — confirm FormTrak mapping exists |
+| `{{Token_Name}}`   | Moved           | ⚠️ config update required                   |
+| `{{Token_Name}}`   | Added           | New token — confirm mapping exists          |
 | `{{Token_Name}}`   | Removed         | ⚠️ Confirm field no longer needed in config |
 
 ---
@@ -378,10 +376,10 @@ After the modification summary, close with this exact message:
 >
 > Run the following checks before delivering the updated template:
 >
-> - Paste `/checks/veeva_validation.md` followed by the updated template HTML
+> - Paste `/checks/validation.md` followed by the updated template HTML
 > - Paste `/checks/email_compatibility.md` followed by the updated template HTML
 >
-> If any tokens were moved or added, confirm with the FormTrak configuration
+> If any tokens were moved or added, confirm with the configuration
 > owner that field mappings have been updated to match before QA testing.
 >
 > If MLR-approved copy was part of the change scope, confirm whether
@@ -390,7 +388,7 @@ After the modification summary, close with this exact message:
 > Once QA checks pass, save the updated file to:
 > `/projects/[client-name]/revisions/[template-name]-v[version].html`
 >
-> If this modification surfaced a new Veeva or Outlook issue not already
+> If this modification surfaced a new Outlook issue not already
 > logged, add it to `/context/common_mistakes.md` before closing this session.
 
 ---
@@ -398,7 +396,7 @@ After the modification summary, close with this exact message:
 ## Quick Reference — Modification Session Order
 
 ```
-1. Paste /context/veeva_rules.md
+1. Paste /context/rules.md
 2. Paste /context/html_standards.md
 3. Paste /context/common_mistakes.md
 4. Paste /context/brand_guidelines.md       ← only if brand values are involved

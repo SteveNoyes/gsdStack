@@ -1,7 +1,7 @@
 # brand_guidelines.md
 # Brand Guidelines — Client Context File
 # gsdStack | /context/brand_guidelines.md
-# Paste this file at the start of every session alongside veeva_rules.md and email_best_practices.md
+# Paste this file at the start of every session alongside email_best_practices.md
 
 ---
 
@@ -83,11 +83,11 @@ has not been completed, stop and ask for it before writing any code that require
 | Font Name        | [FILL IN]                                                |
 | CSS Declaration  | '[FILL IN]', [FILL IN fallback], sans-serif              |
 | Weights Used     | [e.g. Regular 400 / Bold 700]                            |
-| Veeva Safe       | [Yes / No — if No, use fallback stack only]              |
+| Safe       | [Yes / No — if No, use fallback stack only]              |
 
 ### Fallback Font Stack
 
-If the primary font is unavailable or not Veeva-safe, apply this fallback stack exactly:
+If the primary font is unavailable or not safe, apply this fallback stack exactly:
 
 ```
 font-family: [FILL IN fallback 1], [FILL IN fallback 2], sans-serif;
@@ -208,7 +208,7 @@ Never place any text, image, or graphic element within the clearspace zone.
 - Always use the VML bulletproof button pattern from `email_best_practices.md`
 - Never use CSS-only buttons — they will not render in Outlook
 - Button text must always be a single line where possible — avoid wrapping
-- All button links use FormTrak token: `{{Link_ButtonURL}}` unless otherwise specified
+- All button links use token: `{{Link_ButtonURL}}` unless otherwise specified
 - Do not add underline to button text: `text-decoration:none`
 
 ---
@@ -307,11 +307,11 @@ Avoid hype, superlatives, and consumer-style enthusiasm."]
 
 ### Known Platform Issues for This Client
 
-Document any Veeva, Outlook, or FormTrak issues specific to this client's environment:
+Document any Outlook, or issues specific to this client's environment:
 
-- [FILL IN — e.g. "Client's Veeva instance does not support media queries — single column only"]
+- [FILL IN — e.g. "Client's instance does not support media queries — single column only"]
 - [FILL IN — e.g. "Client email deployment uses Outlook 2016 — test against this version specifically"]
-- [FILL IN — e.g. "FormTrak field token prefix for this client is 'CLT_' not the default naming"]
+- [FILL IN — e.g. "field token prefix for this client is 'CLT_' not the default naming"]
 - [FILL IN — or "None identified yet — update as issues are discovered"]
 
 ---

@@ -1,6 +1,6 @@
 # gsdStack — Copilot Chat Workflow Guide
 
-A structured prompt system for building Veeva FormTrak HTML/CSS templates (email, digital, and print) from source PDF briefs using Microsoft Copilot Chat.
+A structured prompt system for building HTML/CSS templates (email, digital, and print) from source PDF briefs using Microsoft Copilot Chat.
 
 No agents. No orchestration. No complexity. Just context files and prompt templates that turn Copilot into a repeatable production system.
 
@@ -8,7 +8,7 @@ No agents. No orchestration. No complexity. Just context files and prompt templa
 
 ## How It Works
 
-Copilot Chat has no memory between sessions. gsdStack solves this by giving you a set of markdown files you paste into Copilot at the start of each session. Each file teaches Copilot the rules, constraints, and workflows it needs to behave like a Veeva specialist — every time.
+Copilot Chat has no memory between sessions. gsdStack solves this by giving you a set of markdown files you paste into Copilot at the start of each session. Each file teaches Copilot the rules, constraints, and workflows it needs to behave like a specialist — every time.
 
 ---
 
@@ -18,7 +18,7 @@ Copilot Chat has no memory between sessions. gsdStack solves this by giving you 
 gsdStack/
 │
 ├── context/              # What Copilot needs to know (paste at session start)
-│   ├── veeva_rules.md
+│   ├── rules.md
 │   ├── email_best_practices.md
 │   ├── brand_guidelines.md
 │   ├── html_standards.md
@@ -27,12 +27,12 @@ gsdStack/
 ├── templates/            # Step-by-step workflows (paste when starting a task)
 │   ├── new_template.md
 │   ├── modify_template.md
-│   ├── email_template.md
-│   └── veeva_formtrak.md
+│   └── email_template.md
+│   
 │
 ├── checks/               # QA audit prompts (paste before delivery)
 │   ├── email_compatibility.md
-│   ├── veeva_validation.md
+│   ├── validation.md
 │   └── accessibility_check.md
 │
 └── projects/             # Your working files per client
@@ -60,7 +60,7 @@ Select all (`Ctrl + A`) and copy (`Ctrl + C`).
 
 Open Microsoft Copilot Chat (copilot.microsoft.com or the Copilot sidebar in Edge/Windows). Paste the contents directly into the chat input box and send.
 
-> **Tip:** You can paste multiple context files in a single message, one after another, separated by a clear label like `--- START: veeva_rules.md ---` and `--- END: veeva_rules.md ---`. This loads all context in one go.
+> **Tip:** You can paste multiple context files in a single message, one after another, separated by a clear label like `--- START: rules.md ---` and `--- END: rules.md ---`. This loads all context in one go.
 
 ### Step 4 — Confirm Copilot Has Read the Context
 
@@ -81,7 +81,7 @@ Wait for Copilot to confirm before proceeding. If it misses anything important, 
 
 1. Open a new Copilot Chat session
 2. Paste the following context files (in this order):
-   - `context/veeva_rules.md`
+   - `context/rules.md`
    - `context/email_best_practices.md`
    - `context/html_standards.md`
    - `context/common_mistakes.md`
@@ -98,7 +98,7 @@ Wait for Copilot to confirm before proceeding. If it misses anything important, 
 
 1. Open a new Copilot Chat session
 2. Paste context files:
-   - `context/veeva_rules.md`
+   - `context/rules.md`
    - `context/html_standards.md`
    - `context/common_mistakes.md`
 3. Paste `templates/modify_template.md` and send
@@ -116,8 +116,8 @@ Run checks in a fresh message after your template is complete. You can do this i
 1. Paste `checks/email_compatibility.md`
 2. Follow with: `Audit the following template:` then paste your HTML
 
-**Veeva Validation:**
-1. Paste `checks/veeva_validation.md`
+**Validation:**
+1. Paste `checks/validation.md`
 2. Follow with: `Validate the following template:` then paste your HTML
 
 **Accessibility Check:**
@@ -133,7 +133,7 @@ Run checks in a fresh message after your template is complete. You can do this i
 1. All three checks pass (or known exceptions are documented)
 2. Copy final HTML from Copilot
 3. Save as `template.html` inside `projects/client_name/`
-4. If any new bugs or Veeva quirks were discovered during the build, add them to `context/common_mistakes.md` before closing the session
+4. If any new bugs or quirks were discovered during the build, add them to `context/common_mistakes.md` before closing the session
 
 ---
 
@@ -141,7 +141,7 @@ Run checks in a fresh message after your template is complete. You can do this i
 
 This is the most valuable long-term habit in gsdStack.
 
-Every time something breaks in Veeva, Outlook, or FormTrak:
+Every time something breaks in Outlook:
 
 1. Open `context/common_mistakes.md`
 2. Add a new entry using this format:
@@ -155,7 +155,7 @@ Every time something breaks in Veeva, Outlook, or FormTrak:
 **Prevention rule:** 
 ```
 
-Over time, this file becomes a log of your real-world Veeva experience. When you paste it into Copilot at the start of a session, Copilot automatically avoids every mistake you have ever documented.
+Over time, this file becomes a log of your real-world experience. When you paste it into Copilot at the start of a session, Copilot automatically avoids every mistake you have ever documented.
 
 ---
 
@@ -166,7 +166,7 @@ Over time, this file becomes a log of your real-world Veeva experience. When you
 | Copilot ignores a rule from your context | Paste that specific MD file again and re-confirm |
 | Session gets long and Copilot loses context | Start a new session and re-paste your context files |
 | Copilot rewrites too much during a modify task | Remind it: *"Follow modify_template.md rules — surgical edits only"* |
-| Output HTML has unsupported CSS | Paste `context/veeva_rules.md` again and ask it to self-audit |
+| Output HTML has unsupported CSS | Paste `context/rules.md` again and ask it to self-audit |
 | You're starting a new client | Fill in `context/brand_guidelines.md` before loading any template workflow |
 
 ---

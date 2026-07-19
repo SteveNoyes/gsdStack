@@ -1,7 +1,7 @@
 # html_standards.md
 # Personal HTML/CSS Coding Standards — AI Coding Context File
 # gsdStack | /context/html_standards.md
-# Paste this file at the start of every session alongside veeva_rules.md and email_best_practices.md
+# Paste this file at the start of every session alongside email_best_practices.md
 
 ---
 
@@ -13,8 +13,8 @@ You do not need to be reminded mid-session. If you find yourself about to write
 something that contradicts a rule in this file, correct it before outputting.
 
 These standards exist above personal preference — they exist because inconsistent
-code causes Veeva rendering failures, Outlook layout breaks, and difficult handoffs.
-Follow them without exception unless a rule in `veeva_rules.md` takes precedence.
+code causes rendering failures, Outlook layout breaks, and difficult handoffs.
+Follow them without exception unless a rule takes precedence.
 
 ---
 
@@ -34,7 +34,7 @@ before delivering any template:
   Last Updated: [DD MMM YYYY]
   Updated By:   [Your Name / Initials]
   Version:      [v1.0]
-  FormTrak Ver: [Version number if known — or "Not confirmed"]
+  Ver: [Version number if known — or "Not confirmed"]
   Source PDF:   [PDF filename the template was built from]
   Notes:        [Any special instructions, known issues, or constraints]
 =============================================================================
@@ -69,7 +69,7 @@ passed to QA. A file without a header block is not complete.
 
 ### Image Token Naming
 
-- Follow the `{{Img_AssetName}}` convention from `veeva_rules.md`
+- Follow the `{{Img_AssetName}}` convention
 - Asset names use PascalCase: `{{Img_HeroBanner}}`, `{{Img_ProductShot}}`, `{{Img_LogoPrimary}}`
 - File names for actual image assets mirror the token name in kebab-case:
   `hero-banner.jpg`, `product-shot.png`, `logo-primary.png`
@@ -127,13 +127,13 @@ Use inline comments on the same line for individual elements that need labelling
 
 <td style="padding:24px; font-family:Arial, Helvetica, sans-serif;">
   <span style="color:#CC0000; font-style:italic;">{{Acct_PhysicianName}}</span>
-  <!-- TOKEN: Physician name — mapped in FormTrak -->
+  <!-- TOKEN: Physician name — mapped -->
 </td>
 ```
 
 ### Dynamic Region Comments
 
-Dynamic regions always use the full labelled comment pair from `veeva_rules.md`:
+Dynamic regions always use the full labelled comment pair:
 
 ```html
 <!-- DYNAMIC REGION START: SignatureBlock -->
@@ -621,7 +621,7 @@ Single-column templates are:
 
 - Safer in Outlook — no column width maths to miscalculate
 - Naturally mobile-responsive — no stacking logic required
-- Easier to validate against Veeva compliance rules
+- Easier to validate against compliance rules
 - Faster to build and faster to QA
 
 ### When to Use Two Columns
@@ -708,13 +708,13 @@ Do not deliver a template with any of the following present:
 
 - [ ] File header comment block is complete with all fields filled in
 - [ ] Every section has an opening and closing comment label
-- [ ] Every FormTrak token has an inline comment identifying it
+- [ ] Every token has an inline comment identifying it
 - [ ] Every dynamic region has start and end comment labels
 - [ ] All `[FILL IN]` values from `brand_guidelines.md` are applied
 - [ ] Column width maths checked and verified for all multi-column sections
 - [ ] All spacer rows use both `height` attribute and `style="height:Xpx"`
 - [ ] All images have `alt`, `width`, `height`, `border="0"`, and `style="display:block;"`
-- [ ] Template has been run through `/checks/veeva_validation.md`
+- [ ] Template has been run through `/checks/validation.md`
 - [ ] Template has been run through `/checks/email_compatibility.md`
 
 ---
@@ -726,5 +726,5 @@ Do not deliver a template with any of the following present:
 > A template that doesn't follow these standards is not finished, regardless of
 > whether the content and design are correct.
 >
-> ⚠️ **Run `/checks/veeva_validation.md` and `/checks/email_compatibility.md`
+> ⚠️ **Run `/checks/validation.md` and `/checks/email_compatibility.md`
 > before marking any template as ready to deliver.**

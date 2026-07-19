@@ -3,7 +3,7 @@ gstack rebuilt for my work and made for copilot365
 gsdStack/
 │
 ├── context/
-│   ├── veeva_rules.md
+│   ├── rules.md
 │   ├── email_best_practices.md
 │   ├── brand_guidelines.md
 │   ├── html_standards.md
@@ -12,12 +12,12 @@ gsdStack/
 ├── templates/
 │   ├── new_template.md
 │   ├── modify_template.md
-│   ├── email_template.md
-│   └── veeva_formtrak.md
+│   └── email_template.md
+│   
 │
 ├── checks/
 │   ├── email_compatibility.md
-│   ├── veeva_validation.md
+│   ├── validation.md
 │   └── accessibility_check.md
 │
 ├── projects/
@@ -40,11 +40,11 @@ You train Claude once.
 
 Then reuse forever.
 
-/context/veeva_rules.md
+/context/rules.md
 
 Example:
 
-You are generating HTML for Veeva FormTrak.
+You are generating HTML.
 
 Requirements:
 - Inline CSS only
@@ -84,7 +84,7 @@ You’re building a personal AI coding brain.
 This replaces most of Gstack.
 
 templates/new_template.md
-Goal: Create a new Veeva email template.
+Goal: Create a new email template.
 
 Steps:
 1. Read all /context files
@@ -101,12 +101,10 @@ Goal: Modify an existing template safely.
 Rules:
 - preserve compatibility
 - do not rewrite entire layout
-- keep Veeva compliance
+- keep compliance
 - highlight changed sections
 
 This prevents AI from nuking production code.
-
-templates/veeva_formtrak.md
 
 Your MOST valuable file.
 
@@ -117,7 +115,7 @@ naming conventions
 dynamic region handling
 approval workflow notes
 
-Claude becomes a Veeva specialist.
+Claude becomes a specialist.
 
 ✅ Checks Folder (CRITICAL)
 
@@ -138,9 +136,9 @@ Audit this template for:
 - iOS Mail
 - Dark mode issues
 - Image blocking fallback
-checks/veeva_validation.md
+checks/validation.md
 Verify:
-- FormTrak safe HTML
+- safe HTML
 - field placeholders valid
 - no unsupported CSS
 - load performance
@@ -165,7 +163,7 @@ Step 3 — Validate
 Run checks:
 
 /checks/email_compatibility.md
-/checks/veeva_validation.md
+/checks/validation.md
 Step 4 — Ship
 
 Move finished file → /projects/client
@@ -182,7 +180,7 @@ You get:
 
 consistent outputs
 fewer regressions
-Veeva compliance memory
+compliance memory
 faster template creation
 less prompt writing
 🔥 The One Upgrade Garry Tan Didn’t Emphasize (But You Should)
@@ -191,7 +189,7 @@ Add this file:
 
 context/common_mistakes.md
 
-Every time something breaks in Veeva or Outlook:
+Every time something breaks in Outlook:
 
 👉 add it here.
 

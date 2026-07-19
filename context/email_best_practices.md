@@ -1,7 +1,7 @@
 # email_best_practices.md
 # HTML Email Best Practices — AI Coding Context File
 # gsdStack | /context/email_best_practices.md
-# Paste this file at the start of every email template session alongside veeva_rules.md
+# Paste this file at the start of every email template session
 
 ---
 
@@ -65,13 +65,13 @@ Use this exact pattern for every button. Replace bracketed values with project-s
 - Always set `display:inline-block` on button anchor tags
 - Button background colour must be set on both the VML `fillcolor` attribute AND the `<td>` `background-color` style — they must match exactly
 - Button border-radius set via `arcsize` in VML (percentage of height) and `border-radius` in CSS — keep visually consistent
-- If the button links to a FormTrak URL token, use `{{Link_ButtonURL}}` placeholder syntax and flag it in a comment
+- If the button links to a URL token, use `{{Link_ButtonURL}}` placeholder syntax and flag it in a comment
 
 ---
 
 ## 2. Fallback Font Stacks
 
-Custom and web fonts are not reliably supported across Veeva FormTrak, Outlook, and Gmail. Always use a complete fallback font stack. Never reference a font without safe fallbacks defined.
+Custom and web fonts are not reliably supported across Outlook, and Gmail. Always use a complete fallback font stack. Never reference a font without safe fallbacks defined.
 
 ### Approved Font Stacks
 
@@ -200,10 +200,10 @@ All padding, margin, and spacer dimensions must use multiples of 8px. This creat
 
 ## 5. Mobile Stacking Patterns
 
-Veeva FormTrak support for `@media` queries varies by template type and deployment environment. Apply the following approach:
+Support for `@media` queries varies by template type and deployment environment. Apply the following approach:
 
 ### Before Using Media Queries
-- Confirm with `context/veeva_rules.md` whether the current template type supports `@media` queries
+- Confirm with `context/ whether the current template type supports `@media` queries
 - Email (VAE): limited support — test in target client before relying on media queries
 - dDA: generally no media query support — design for fixed viewport
 - Print: confirm environment before use
@@ -353,7 +353,7 @@ Always verify the column maths before finalising a layout. Mismatched widths cau
 
 ## 8. PDF to HTML Translation
 
-Source templates arrive as PDF briefs. Translating a PDF layout into a Veeva-compliant HTML table structure is a core part of every build. Follow this process every time.
+Source templates arrive as PDF briefs. Translating a PDF layout into a compliant HTML table structure is a core part of every build. Follow this process every time.
 
 ### Step 1 — Analyse the PDF Before Writing Any Code
 Before touching HTML, identify and document:
@@ -363,7 +363,7 @@ Before touching HTML, identify and document:
 - **Typography** — what font sizes and weights are used for headings, body, captions, legal?
 - **Colour palette** — list all hex values for backgrounds, text, borders, and buttons
 - **Images** — list all images, their approximate dimensions, and whether they contain text
-- **FormTrak fields** — identify all areas where dynamic data will appear
+- **fields** — identify all areas where dynamic data will appear
 - **Interactive elements** — identify buttons, links, and form fields
 
 ### Step 2 — Map PDF Sections to HTML Sections
@@ -405,9 +405,9 @@ When translating PDF typography to HTML, maintain the visual weight relationship
   ```
 
 ### Step 5 — Flag Untranslatable Elements
-Some PDF elements cannot be directly reproduced in Veeva-compliant HTML. Flag these explicitly:
+Some PDF elements cannot be directly reproduced in compliant HTML. Flag these explicitly:
 - Multi-column text flows that require CSS columns or flexbox — restructure as table columns
-- Drop shadows or blur effects on images — note as "visual effect not reproducible in Veeva HTML"
+- Drop shadows or blur effects on images — note as "visual effect not reproducible in HTML"
 - Custom fonts not in the approved stack — note the PDF font and apply the nearest safe fallback
 - Overlapping elements or absolute-positioned layers — restructure as a table-based approximation
 
@@ -419,4 +419,4 @@ Some PDF elements cannot be directly reproduced in Veeva-compliant HTML. Flag th
 > Apply them automatically to every code block you generate.
 > You do not need to be reminded mid-session — if you produce code that violates any rule in this file, self-correct before outputting it.
 >
-> ⚠️ **Before delivering any template, run `/checks/email_compatibility.md` and `/checks/veeva_validation.md`.**
+> ⚠️ **Before delivering any template, run `/checks/email_compatibility.md` and `/checks/validation.md`.**

@@ -1,17 +1,17 @@
 # common_mistakes.md
 # Known Issues & Production Mistakes — Living Log
 # gsdStack | /context/common_mistakes.md
-# Paste this file at the start of every session alongside veeva_rules.md and html_standards.md
+# Paste this file at the start of every session alongside html_standards.md
 
 ---
 
 ## Purpose
 
-This file is updated every time a production issue is found in Veeva FormTrak,
+This file is updated every time a production issue is found in
 Outlook email rendering, or HTML template development. The AI reads this file at
 the start of every session to avoid repeating known mistakes.
 
-This is not a general best practices guide — `veeva_rules.md`, `email_best_practices.md`,
+This is not a general best practices guide — `email_best_practices.md`,
 and `html_standards.md` cover that. This file records specific real-world failures:
 what broke, why it broke, how it was fixed, and what rule prevents it from
 happening again.
@@ -40,20 +40,20 @@ falls under a known issue, flag it proactively before writing the code.
 
 ---
 
-## 2024-11-14 — CSS Variable Stripped at Veeva Render
+## 2024-11-14 — CSS Variable Stripped at Render
 
 **Context:** Email template — product launch campaign, VAE deployment
 
 **What happened:**
 Brand colours were defined using CSS custom properties (variables) in a `<style>`
 block at the top of the template. The template rendered correctly in the browser
-preview but all colour values disappeared when the template was loaded inside
-Veeva. Background colours reverted to white, button colours disappeared, and
+preview but all colour values disappeared when the template was loaded inside. 
+Background colours reverted to white, button colours disappeared, and
 text colour fell back to black throughout. The template appeared completely
-unstyled in the Veeva environment.
+unstyled in the environment.
 
 **Root cause:**
-Veeva FormTrak strips `<style>` blocks entirely at render time. CSS custom
+Strips `<style>` blocks entirely at render time. CSS custom
 properties (`--primary-colour: #0057A8`) defined in a `<style>` block are
 therefore never parsed. Any `var(--primary-colour)` reference in an inline style
 returns no value because the variable was never registered. The result is a blank
@@ -77,10 +77,10 @@ After (fixed):
 ```
 
 **Prevention rule:**
-Never use CSS custom properties (`var()`) or `<style>` blocks in any Veeva
-FormTrak template. All colour, font, and spacing values must be written as
+Never use CSS custom properties (`var()`) or `<style>` blocks in any template. 
+All colour, font, and spacing values must be written as
 explicit literal values in inline `style=""` attributes on every element.
-Confirmed in `veeva_rules.md` — unsupported CSS section.
+Confirmed in unsupported CSS section.
 
 ---
 
@@ -117,25 +117,25 @@ without being prompted.
 
 ---
 
-## 2024-12-09 — FormTrak Token Placed Inside Conditional Region Incorrectly
+## 2024-12-09 — Token Placed Inside Conditional Region Incorrectly
 
-**Context:** Digital detail aid — HCP leave-behind, FormTrak conditional signature block
+**Context:** Digital detail aid — HCP leave-behind, conditional signature block
 
 **What happened:**
 A `{{Sig_PhysicianSignature}}` token was placed inside a dynamic region that was
-configured in FormTrak to show only when a specific field condition was met. When
-the condition was false and the region was hidden, FormTrak attempted to validate
+configured to show only when a specific field condition was met. When
+the condition was false and the region was hidden, attempted to validate
 the signature token and threw a field mapping error, preventing the template from
 loading. When the condition was true and the region was visible, the token resolved
 correctly. The template failed approximately 40% of use cases where the signature
 block was not required.
 
 **Root cause:**
-FormTrak validates all field tokens in a template during the load phase, before
+Validates all field tokens in a template during the load phase, before
 evaluating conditional show/hide logic. A required token inside a hidden dynamic
 region still needs to be mapped — it is not skipped because the region is hidden.
 Placing a required signature token inside an optional dynamic region created a
-validation conflict: the token was required by FormTrak but the region containing
+validation conflict: the token was required but the region containing
 it was conditionally absent.
 
 **Fix applied:**
@@ -146,9 +146,9 @@ token itself. The token now always exists in the DOM and resolves correctly
 regardless of whether the surrounding region is visible.
 
 **Prevention rule:**
-Never place a required FormTrak field token inside a dynamic region that may be
+Never place a required field token inside a dynamic region that may be
 hidden. Tokens must always exist in an always-rendered part of the template DOM.
-If a token must appear only in certain conditions, discuss the FormTrak
+If a token must appear only in certain conditions, discuss the
 configuration approach with the client before building — the solution is typically
 a configuration change, not an HTML structure change. Flag any token inside a
 dynamic region as a risk during the structure summary after template generation.
@@ -198,7 +198,7 @@ Every `<img>` tag must include both the HTML `width` and `height` attributes as
 unitless pixel integers AND `style="display:block;"`. Never set image dimensions
 using only inline CSS. The `max-width` property may be included in the style
 attribute for fluid scaling but must not be the only dimension constraint.
-Confirmed in `veeva_rules.md` and `html_standards.md` — image coding rules.
+Confirmed in `html_standards.md` — image coding rules.
 
 ---
 
@@ -216,7 +216,7 @@ wide on a 390px screen, causing the right column to be partially clipped.
 **Root cause:**
 The `@media` query containing the `.mobile-stack { display:block !important; width:100% !important; }`
 rule was placed inside a `<style>` block in the `<head>`. The template was
-deployed through a Veeva component that stripped the `<head>` section and all
+deployed through a component that stripped the `<head>` section and all
 its contents before rendering, removing the `<style>` block and all media query
 rules with it. The `mobile-stack` class remained on the `<td>` elements but had
 no corresponding style rule to activate.
@@ -224,7 +224,7 @@ no corresponding style rule to activate.
 **Fix applied:**
 Moved the `<style>` block containing the `@media` rules from the `<head>` into
 the `<body>`, placed immediately after the opening `<body>` tag and before the
-first `<table>`. This location survived the Veeva component rendering pipeline.
+first `<table>`. This location survived the component rendering pipeline.
 Confirmed the style block persisted post-render by inspecting the deployed
 template source. Mobile stacking restored in iOS Mail and Samsung Mail.
 
@@ -233,13 +233,13 @@ safeguard — the two-column layout is now an enhancement for larger screens
 rather than the base layout.
 
 **Prevention rule:**
-Never place `<style>` blocks or `@media` queries in the `<head>` for Veeva
-FormTrak templates. If media queries are required, place the `<style>` block
+Never place `<style>` blocks or `@media` queries in the `<head>` for templates. 
+If media queries are required, place the `<style>` block
 inside the `<body>` immediately after the opening tag. Always confirm with the
-client's Veeva environment whether `<style>` blocks survive their specific
+client's environment whether `<style>` blocks survive their specific
 rendering pipeline before relying on media queries for layout. Default to
 single-column layout where mobile stacking cannot be guaranteed.
-Confirmed in `veeva_rules.md` — mobile stacking rules.
+Confirmed in mobile stacking rules.
 
 ---
 
@@ -260,11 +260,11 @@ always the first one read.
 **What happened:**
 [Describe exactly what the bug looked like from the outside. What did the reviewer
 or client see? What was wrong with the rendered output? Be specific about which
-email client, Veeva version, or device showed the problem.]
+email client, version, or device showed the problem.]
 
 **Root cause:**
 [Explain why it happened technically. What was the underlying platform behaviour,
-rendering engine difference, or Veeva constraint that caused the failure?]
+rendering engine difference, or constraint that caused the failure?]
 
 **Fix applied:**
 [Describe exactly what was changed in the code. Include before/after code
@@ -273,7 +273,7 @@ from this description alone.]
 
 **Prevention rule:**
 [Write a clear, actionable rule that the AI can check against before generating
-code. Reference the relevant context file (veeva_rules.md, email_best_practices.md,
+code. Reference the relevant context file (email_best_practices.md,
 html_standards.md) if the rule is already documented there — or note that this
 entry adds a new rule not previously captured.]
 
